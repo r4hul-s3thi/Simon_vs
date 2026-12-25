@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&pause=1000&color=FF0000&center=true&vCenter=true&width=600&lines=S!M0N+%E2%80%94+Web+Vulnerability+Scanner;Automated.+Threaded.+Ruthless.;Hunt+Bugs.+Not+Excuses." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&pause=1000&color=FF0000&center=true&vCenter=true&width=600&lines= S!M0N+%E2%80%94+Web+Vulnerability+Scanner;Automated.+Threaded.+Ruthless.;Hunt+Bugs.+Not+Excuses." alt="Typing SVG" />
 
 <br/>
 
