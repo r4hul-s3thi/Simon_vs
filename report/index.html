@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>SIMON · Review desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#1a2829;font:16px/1.55 system-ui,sans-serif}header{background:#132c2b;color:white}
+.wrap{width:min(100% - 36px,1000px);margin:auto}nav,.row,.bar,.actions,.heading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{padding:19px 0;border-bottom:1px solid #ffffff29}nav b{font-size:20px;letter-spacing:.09em}nav span{color:#a7d2bc;font-size:14px}
+.heading{padding:34px 0 62px}h1{margin:0;font-size:clamp(31px,5vw,53px);font-weight:600;letter-spacing:-.055em}h2{font-size:22px;letter-spacing:-.02em;margin:0}p{margin:4px 0 0}
+header p{color:#c6dad5;max-width:540px}button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #c6d0ca;border-radius:9px;min-height:44px;padding:8px 13px}button,select{cursor:pointer}button:hover{border-color:#145b54}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #649ece;outline-offset:3px}
+button.primary{color:#142d2b;background:#c6f18d;border-color:#c6f18d;font-weight:650}section{margin-block:24px}.summary{margin-top:-36px;background:#fff;padding:20px 25px;border:1px solid #d7ddd6;border-radius:14px;box-shadow:0 9px 30px #19363109}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}strong{font-variant-numeric:tabular-nums}.stats b{display:block;color:#1c302e;font-size:30px}.stats span,small,.muted,.meta,label{font-size:14px;color:#566762}progress{width:100%;height:10px;border-radius:12px;overflow:hidden;display:block;margin-top:16px;border:0;accent-color:#337a63}progress::-webkit-progress-bar{background:#e6ebe7}progress::-webkit-progress-value{background:#337a63}
+.bar{justify-content:start;margin-bottom:14px}.bar input{flex:1;min-width:158px}.bar button{color:#43504d}.heading,nav{row-gap:18px}.actions{justify-content:start}.row{margin:30px 0 12px}
+details{background:white;border:1px solid #d7ddd6;border-radius:12px;margin:10px 0;overflow:hidden}
+summary{display:grid;grid-template-columns:84px minmax(0,1fr) 124px 20px;gap:15px;align-items:center;padding:19px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:23px;color:#47635b}details[open] summary:after{content:'−'}summary b{font-weight:630}
+.chip{display:inline-block;text-align:center;padding:4px 9px;border-radius:6px;font-size:14px;font-weight:600;background:#e6eff8;color:#28558a}.High{background:#ffe4da;color:#a4321e}.Medium{background:#ffefc9;color:#855408}
+.detail{border-top:1px solid #e4e9e4;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.detail p{max-width:58ch;margin-top:5px}.detail strong{font-weight:640}.state{font-size:14px;color:#3b6254}.detail label{grid-column:1/-1;display:flex;gap:12px;align-items:center}.detail select{color:#172e2c}
+footer{font-size:14px;color:#53645d;margin:30px auto 52px;display:flex;align-items:center;gap:18px;justify-content:space-between}#feedback{font-weight:500;color:#28584c}#feedback:empty{display:none}.stamp{display:none}
+@media(max-width:660px){.heading{padding-top:23px}.stats{grid-template-columns:1fr 1fr}.bar input{flex-basis:100%}.bar select{flex:auto;max-width:100%}.detail{grid-template-columns:1fr}summary{grid-template-columns:72px 1fr 20px;gap:10px;padding:14px}.state{grid-column:2;grid-row:2}summary:after{grid-column:3;grid-row:1}.wrap{width:calc(100% - 28px)}footer{flex-wrap:wrap}}
+@media print{body,header,header p,nav span{background:white;color:black;font-size:11pt}.wrap{width:100%}nav,.heading{padding:8px 0}h1{font-size:24pt}.summary{margin:0;box-shadow:none;padding:10px}.stats b{font-size:16pt}progress,button,.bar,footer,#feedback,.detail label,summary:after{display:none!important}summary{padding:8px;grid-template-columns:72px 1fr 100px}.detail{display:grid;padding:9px;gap:10px;grid-template-columns:1fr 1fr}details{break-inside:avoid}.stamp{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><b>SIMON</b><span>Fictional review · No scans or network requests</span></nav>
+<div class="heading"><div><h1>Remediation review</h1><p>Northwind Campus · Sample controls review</p><p>Review each priority, track the response and check the evidence before closing a finding.</p></div>
+<button type="button" class="primary" id="print">Print full report</button></div>
+</div></header>
+<main class="wrap">
+<section class="summary" aria-label="Overall status">
+<div class="stats"><span><b id="total"></b>Findings</span><span><b id="open"></b>Unresolved</span><span><b id="high"></b>High priority open</span><span><b id="closed"></b>Verified</span></div>
+<progress id="bar" aria-label="Verified findings" value="0" max="5"></progress>
+</section>
+<div class="row"><h2>Findings</h2><span class="muted" id="count" aria-live="polite"></span></div>
+<div class="bar">
+<input type="search" id="search" placeholder="Search by title or owner" aria-label="Search by title or owner">
+<select id="severity" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+<select id="state" aria-label="Status"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Verified</option></select>
+<button id="clear">Clear filters</button>
+</div>
+<p id="feedback" role="status"></p>
+<section id="list" aria-label="Fictional findings"></section>
+<p class="stamp">Training report · Fictional records only. Verification states represent demo choices.</p>
+<footer><span>Changes stay in this browser. The print view includes every sample finding.</span><button id="reset">Reset sample</button></footer>
+</main>
+<script>
+const rows=[
+['R-01','High','Recovery exercise overdue','Continuity team','The last backup rehearsal has no recorded outcome.','A team could discover missing recovery steps during an outage.','Schedule a supervised restore with a synthetic dataset and assign an observer.','Attach the dated recovery checklist and observer sign-off.'],
+['R-02','High','Access reviews awaiting sign-off','Identity team','Two quarterly review attestations are pending.','Outdated access could stay active after a role change.','Ask each service owner to approve or withdraw the listed access.','Keep an approval record and a follow-up review for every withdrawn grant.'],
+['R-03','Medium','Retention decision missing','Data steward','A set of sample exports has no documented retention period.','The team could keep data longer than required.','Agree a retention schedule with the record owner and document exceptions.','Confirm that the approved schedule appears in the inventory.'],
+['R-04','Medium','Incident ownership unclear','Operations','The call tree gives two teams the same first-response role.','A handover could delay the initial response.','Nominate one primary contact per shift and record the backup.','Review the handover notes from a tabletop exercise.'],
+['R-05','Low','Training guide out of date','People team','The induction guide references the previous support mailbox.','New team members might send reports to the wrong team.','Replace the old contact details in the guide.','Compare the published guide with the approved team directory.']
+];
+const $=id=>document.getElementById(id),states=['Open','In progress','Verified'],key='review-desk-sample-1';
+let data={'R-01':1,'R-05':2};
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object')data=old;}catch{}
+const status=id=>states[data[id]]||states[0];
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));$('feedback').textContent='Sample updated.';}
+ catch{$('feedback').textContent='Browser storage unavailable. Changes last for this page only.';}
+}
+function stats(){
+ const active=rows.filter(r=>status(r[0])!=='Verified');
+ $('total').textContent=rows.length;$('open').textContent=active.length;
+ $('high').textContent=active.filter(r=>r[1]==='High').length;
+ $('closed').textContent=$('bar').value=rows.length-active.length;
+}
+let expanded=new Set(['R-01']);
+function draw(all=false){
+ const q=$('search').value.trim().toLowerCase();
+ const shown=rows.filter(([id,level,title,team])=>all||(
+   (!$('severity').value||$('severity').value===level)&&(!$('state').value||$('state').value===status(id))&&
+   [id,title,team].join(' ').toLowerCase().includes(q)));
+ $('list').replaceChildren();
+ for(const [id,level,title,team,...copy] of shown){
+   const item=document.createElement('details');
+   item.open=all||expanded.has(id);
+   item.innerHTML='<summary><span class="chip '+level+'">'+level+'</span><div><b>'+title+'</b><div class="meta">'+id+' · '+team+'</div></div><span class="state">'+status(id)+'</span></summary><div class="detail">'+
+     copy.map((txt,i)=>'<div><strong>'+['Observation','Potential impact','Next step','Evidence to close'][i]+'</strong><p>'+txt+'</p></div>').join('')+
+     '<label>Set status<select aria-label="Status for '+id+'">'+states.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label></div>';
+   if(!all)item.ontoggle=()=>{if(item.isConnected){if(item.open)expanded.add(id);else expanded.delete(id)}};
+   const select=item.querySelector('select');select.value=states.indexOf(status(id));
+   select.onchange=()=>{data[id]=Number(select.value);save();stats();
+     if($('state').value)draw();else item.querySelector('.state').textContent=status(id);};
+   $('list').append(item);
+ }
+ if(!shown.length)$('list').textContent='No findings match. Clear the filters to see the full list.';
+ $('count').textContent=shown.length+' of '+rows.length+' shown';stats();
+}
+for(const id of ['search','severity','state'])$(id).oninput=()=>draw();
+$('clear').onclick=()=>{for(const id of ['search','severity','state'])$(id).value='';draw()};
+$('reset').onclick=()=>{if(confirm('Restore the five original sample records?')){data={'R-01':1,'R-05':2};save();$('clear').click();}};
+$('print').onclick=()=>window.print();
+window.onbeforeprint=()=>draw(true);
+window.onafterprint=()=>draw();
+draw();
+</script>
+</body>
+</html>

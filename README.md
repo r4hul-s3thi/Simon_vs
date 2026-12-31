@@ -25,6 +25,25 @@
 
 ---
 
+## Reporting and review
+
+SIMON is a Python web security project. This companion example focuses on how a team interprets findings, assigns responsibility and records follow-up work.
+
+**[Read the sample report guide](report/README.md)** · [Download the standalone HTML source](report/index.html)
+
+| What to explore | What to check |
+| --- | --- |
+| Priority | Which unresolved items need attention first? |
+| Ownership | Who owns the next action? |
+| Closure | What evidence would justify marking the item verified? |
+| Communication | Does the printed report include all findings, even if the screen is filtered? |
+
+Open `report/index.html` locally. The included records are fictional. The example works offline and has no connection to the scanner. It demonstrates reporting only. A selected status does not establish that a real issue has been resolved.
+
+Keep assessments within written authorisation, minimise the data you retain and share sensitive reports only with their intended recipients.
+
+---
+
 ## ⚡ Quick Start
 
 > **Prerequisites:** Python 3.8+, Git
