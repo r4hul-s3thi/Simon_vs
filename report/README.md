@@ -14,6 +14,17 @@ Download the [single HTML file](index.html) and open it in a browser. There is n
 4. Choose **Print full report**. The print view expands all five findings, even while the screen is filtered. Choose **Save as PDF** in the print dialog where supported.
 5. Choose **Reset sample** to restore the original statuses.
 
+## Share the right report
+
+| Output | Contents | Use |
+| --- | --- | --- |
+| **Print full report** | All five records, including verified items | Show the full review and save it as a PDF |
+| **Download open actions** | Unresolved items, owners, next actions and evidence required | Prepare a follow-up list for the sample team |
+
+Neither export depends on the current search or filter. With the initial data, the action list contains four items. Mark R-01 verified and export again. The list now contains three items and only one high-priority item.
+
+Run `node --test report/review.test.cjs` from the repository root to check the sample counts, closure rules and handling of invalid local data.
+
 ## How to interpret status
 
 | Status | Reader action |

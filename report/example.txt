@@ -1,0 +1,28 @@
+SIMON   /   Northwind Campus
+Fictional review exercise
+
+4 unresolved   /   2 high priority
+
+R-01   /   High   /   In progress
+Recovery exercise overdue
+Owner   Continuity team
+Action   Schedule a supervised restore with a synthetic dataset and assign an observer.
+Closure evidence   Attach the dated recovery checklist and observer sign-off.
+
+R-02   /   High   /   Open
+Access reviews awaiting sign-off
+Owner   Identity team
+Action   Ask each service owner to approve or withdraw the listed access.
+Closure evidence   Keep an approval record and a follow-up review for every withdrawn grant.
+
+R-03   /   Medium   /   Open
+Retention decision missing
+Owner   Data steward
+Action   Agree a retention schedule with the record owner and document exceptions.
+Closure evidence   Confirm that the approved schedule appears in the inventory.
+
+R-04   /   Medium   /   Open
+Incident ownership unclear
+Owner   Operations
+Action   Nominate one primary contact per shift and record the backup.
+Closure evidence   Review the handover notes from a tabletop exercise.

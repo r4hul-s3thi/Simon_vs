@@ -27,18 +27,15 @@
 
 ## Reporting and review
 
-SIMON is a Python web security project. This companion example focuses on how a team interprets findings, assigns responsibility and records follow-up work.
+[Open the review guide](report/README.md) · [View the standalone HTML](report/index.html) · [Read a sample follow-up list](report/example.txt)
 
-**[Read the sample report guide](report/README.md)** · [Download the standalone HTML source](report/index.html)
+This offline exercise follows five fictional findings from initial review to closure. Every record includes an owner, an impact statement, a proposed action and the evidence a reviewer would need to see.
 
-| What to explore | What to check |
-| --- | --- |
-| Priority | Which unresolved items need attention first? |
-| Ownership | Who owns the next action? |
-| Closure | What evidence would justify marking the item verified? |
-| Communication | Does the printed report include all findings, even if the screen is filtered? |
+1. Download [index.html](report/index.html) using GitHub’s **Download raw file** button and open it in your browser.
+2. Filter by **High**. Open R-01, review the recovery checklist requirement and mark the sample **Verified**.
+3. Select **Download open actions**. Three items should remain, including one high-priority item. **Print full report** still shows all five records.
 
-Open `report/index.html` locally. The included records are fictional. The example works offline and has no connection to the scanner. It demonstrates reporting only. A selected status does not establish that a real issue has been resolved.
+The exercise works independently of the scanner. It makes no network requests, accepts no targets and processes no real findings. A demo status reflects a reviewer’s selection.
 
 Keep assessments within written authorisation, minimise the data you retain and share sensitive reports only with their intended recipients.
 

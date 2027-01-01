@@ -27,7 +27,7 @@ footer{font-size:14px;color:#53645d;margin:30px auto 52px;display:flex;align-ite
 <header><div class="wrap">
 <nav><b>SIMON</b><span>Fictional review · No scans or network requests</span></nav>
 <div class="heading"><div><h1>Remediation review</h1><p>Northwind Campus · Sample controls review</p><p>Review each priority, track the response and check the evidence before closing a finding.</p></div>
-<button type="button" class="primary" id="print">Print full report</button></div>
+<div class="actions"><button type="button" class="primary" id="print">Print full report</button><button type="button" id="export" style="color:#173429">Download open actions</button></div></div>
 </div></header>
 <main class="wrap">
 <section class="summary" aria-label="Overall status">
@@ -56,8 +56,20 @@ const rows=[
 ];
 const $=id=>document.getElementById(id),states=['Open','In progress','Verified'],key='review-desk-sample-1';
 let data={'R-01':1,'R-05':2};
-try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object')data=old;}catch{}
+try{const old=JSON.parse(localStorage.getItem(key));if(old && typeof old==='object' && !Array.isArray(old)){
+  for(const [id] of rows) if([0,1,2].includes(old[id])) data[id]=old[id];
+}}catch{}
 const status=id=>states[data[id]]||states[0];
+function actionList(){
+ const open=rows.filter(([id])=>status(id)!=='Verified');
+ const lines=['SIMON   /   Northwind Campus','Fictional review exercise','',
+   open.length+' unresolved   /   '+open.filter(r=>r[1]==='High').length+' high priority',''];
+ if(!open.length) lines.push('All five sample findings are verified.');
+ for(const [id,level,title,team,,,step,evidence] of open) {
+   lines.push(id+'   /   '+level+'   /   '+status(id),title,'Owner   '+team,'Action   '+step,'Closure evidence   '+evidence,'');
+ }
+ return lines.join('\n');
+}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(data));$('feedback').textContent='Sample updated.';}
  catch{$('feedback').textContent='Browser storage unavailable. Changes last for this page only.';}
@@ -92,7 +104,15 @@ function draw(all=false){
 }
 for(const id of ['search','severity','state'])$(id).oninput=()=>draw();
 $('clear').onclick=()=>{for(const id of ['search','severity','state'])$(id).value='';draw()};
-$('reset').onclick=()=>{if(confirm('Restore the five original sample records?')){data={'R-01':1,'R-05':2};save();$('clear').click();}};
+$('reset').onclick=()=>{if(confirm('Restore the five original sample records?')){data={'R-01':1,'R-05':2};expanded=new Set(['R-01']);save();$('clear').click();}};
+$('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([actionList()],{type:'text/plain;charset=utf-8'}));
+ link.download='SIMON-open-actions.txt';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ $('feedback').textContent='Export includes every unresolved sample, regardless of filters.';
+};
 $('print').onclick=()=>window.print();
 window.onbeforeprint=()=>draw(true);
 window.onafterprint=()=>draw();
